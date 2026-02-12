@@ -1,4 +1,4 @@
-from shachi.agent.rps_game_agent import NoMemoryAgent_using_StructuredOutput, NoMemoryAgent_using_FunctionCalling
+from shachi.agent.rps_game_agent import MemoryAgent_using_StructuredOutput
 from shachi.env.rps_game.environment import RPSEnvironment
 import asyncio
 
@@ -6,9 +6,9 @@ N_EPISODES = 10
 
 async def run():
     agents = [
-        NoMemoryAgent_using_StructuredOutput(model="openai/gpt-4o-mini"),
-        NoMemoryAgent_using_StructuredOutput(model="openai/gpt-4o"),
-        NoMemoryAgent_using_StructuredOutput(model="openai/gpt-4o"),
+        MemoryAgent_using_StructuredOutput(model="openai/gpt-4o-mini"),
+        MemoryAgent_using_StructuredOutput(model="openai/gpt-4o"),
+        MemoryAgent_using_StructuredOutput(model="openai/gpt-4o"),
     ]
     env = RPSEnvironment(len(agents))
     total = {i: 0.0 for i in range(len(agents))}
